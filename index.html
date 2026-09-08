@@ -9,6 +9,11 @@
 <body>
     <div class="title">Tic-Tac-Toe</div>
 
+    <div class="game-mode">
+        <button class="vs-player selected">Player vs Player</button>
+        <button class="vs-ai">Player vs AI</button>
+    </div>
+    
     <div class="instructions">It is <span class="indicator">X</span>'s turn</div>
 
     <div class="container">
@@ -21,6 +26,23 @@
         <div class="cell"></div>
         <div class="cell"></div>
         <div class="cell"></div>
+    </div>
+
+    <div class="second-container">
+        <img src="./imgs/warning-tape5.png" class="caution-tape" alt="caution tape">
+        <div class="scores">
+            <div class="playerOne">
+                <img src="./imgs/X-image.png" class="image" alt="x-image">
+                <div class="player-title">dummy one</div>
+                <div class="score-tile">2</div>
+            </div>
+            <hr class="breaking-line">
+            <div class="playerTwo-or-ai">
+                <img src="./imgs/O-image.png" class="image" alt="o-image">
+                <div class="player-title">dummy two</div>
+                <div class="score-tile">3</div>
+            </div>
+        </div>
     </div>
 
     <script src="./code.js"></script>

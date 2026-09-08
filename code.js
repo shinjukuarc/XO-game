@@ -1,12 +1,13 @@
-function indicatorColorChange() {
-    const indicator = document.querySelector('.indicator')
-    if (indicator.textContent.includes('X')) {
-        indicator.classList.add('x-red')
-        indicator.classList.remove('o-blue')
-    } else if (indicator.textContent.includes('O')) {
-        indicator.classList.remove('x-red')
-        indicator.classList.add('o-blue')
-    }
-}
-
-indicatorColorChange()
+const versusAI = document.querySelector('.vs-ai')
+versusAI.addEventListener('click', ()=> {
+    let message = document.createElement('div')
+    message.innerHTML= '<div>This feature is under maintenance</div>'
+    message.classList.add('faded-cunt')
+    versusAI.closest('.game-mode').after(message)
+    setTimeout(()=> {
+        message.classList.add('message')
+        setTimeout(()=> {
+            message.remove()
+        },2600)
+    },10)
+})

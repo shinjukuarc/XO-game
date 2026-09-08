@@ -10,7 +10,12 @@
 }
 
 body {
-    background-color: #fbf7f5;
+    background-color: #fff7f3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'trial-one';
 }
 
 .title {
@@ -18,17 +23,14 @@ body {
     text-align: center;
     margin-top: 2vh;
     font-size: 3rem;
-    font-family: 'trial-one';
 }
 .instructions {
     color: #418a8a;
     text-align: center;
     font-size: 2rem;
-    font-family: 'trial-one';
 }
 .indicator {
     font-weight: 900;
-    font-family: 'trial-one';
 }
 .x-red {
     color: #dc143c;
@@ -40,9 +42,7 @@ body {
     display: grid;
     grid-template-columns: repeat(3, minmax(40px,13vh));
     grid-template-rows: repeat(3, minmax(40px,13vh));
-    width: 50vw;
-    margin: auto;
-    margin-top: 4vh;
+    margin-top: 3vh;
 }
 .cell {
     border-radius: 8px;
@@ -62,4 +62,88 @@ body {
 }
 .focused-tile {
     background-color: #F5D98C;
+}
+
+
+
+
+
+.second-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.3rem;
+}
+.caution-tape {
+    width: 21rem;
+    height: 5rem;
+}
+.scores {
+    display: flex;
+}
+.playerOne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.playerTwo-or-ai {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.image {
+    width: 140px;
+    height: 140px;
+}
+.breaking-line {
+  border: none;
+  width: 5px;
+  background-color: #ddd;
+  margin: 14px;
+  border-radius: 8px;
+}
+.score-tile {
+    background-color: rgba(91, 90, 90, 0.305);
+    border-radius: 6px;
+    border: 1px black solid;
+    padding: 3px 32px;
+    margin-top: 4px;
+}
+
+
+
+
+
+.game-mode {
+    margin: 0.6rem;
+    display: flex;
+    gap: 12px;
+}
+.game-mode button {
+    padding: 4px 12px;
+    font-family: 'trial-one';
+    font-size: 1.3rem;
+    border: 2px rgb(59, 101, 59) solid;
+    cursor: pointer;
+}
+.game-mode button:not(.selected) {
+    background-color: #c6dcdc;
+    color: #000000;
+}
+.selected {
+    background-color: #418a8a;
+    color: #ffffff;
+}
+.vs-ai {
+    background-image: url("./imgs/warning-tape4.png");
+    background-size: 100% auto;
+    background-position: center -17px;
+    background-repeat: no-repeat;
+}
+.faded-cunt {
+    opacity: 0.1;
+    transition: opacity 0.8s ease-out;
+}
+.faded-cunt.message {
+    opacity: 1;
 }
