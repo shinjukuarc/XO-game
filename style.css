@@ -147,7 +147,11 @@ body {
 .faded-cunt.message {
     opacity: 1;
 }
-
+.message {
+    background-color: rgb(188, 120, 120);
+    border-radius: 9px;
+    padding: 0 55px;
+}
 
 
 
