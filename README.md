@@ -1,1 +1,1 @@
-the project is about a xo game that is styled in street graphiti styling
+The project is about a xo game that is styled in street graphiti styling
