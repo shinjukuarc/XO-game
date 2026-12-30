@@ -68,13 +68,13 @@ playerTwo.addEventListener('keydown', (e)=>{
     if (e.key==='Enter') {
         gameflag = true
         hideAlert()
-        game(cells, playerOne, playerTwo)
+        game(playerOne.value, playerTwo.value)
     }
 })
 start.addEventListener('click', ()=>{
     gameflag = true
     hideAlert()
-    game(cells, playerOne, playerTwo)
+    game(playerOne.value, playerTwo.value)
 })
 cancel.addEventListener('click', ()=>{
     hideAlert()
@@ -88,43 +88,66 @@ cancel.addEventListener('click', ()=>{
 //Main:
 const cells = document.querySelectorAll('.cell')
 showError(cells)
+const instructions = document.querySelector('.instructions') 
 
 let gameObj
-game(playerOne, playerTwo)
+game(playerOne.value, playerTwo.value)
 cells.forEach(cell => {
     cell.addEventListener('click', (e) => {
 
-        if (gameflag) {
+        if (gameflag) {            
             //getting the coordinates of the cell played at, to ammend it to gameboard
             const num = cell.dataset.num
             const row = Math.floor((num-1) / 3)
             const col = (num-1) % 3
-            gameObj.ammendToGameboard(row, col)
+            const currentPos = gameObj.showGameboard(row, col)
+            if (currentPos!=='x' && currentPos!=='o') {
+                gameObj.ammendToGameboard(row, col) 
 
-            //ammending the play into display
-            if (gameObj.showPlayTurn()) {e.target.textContent = 'x'} else {e.target.textContent = 'o'}
+                //ammending the play into display
+                const indicator = (function returnIndicator() {
+                    return document.querySelector('.indicator')
+                })()
+                if (gameObj.showPlayTurn()) {e.target.textContent = 'x'; indicator.textContent = 'O'} else {e.target.textContent = 'o'; indicator.textContent = 'X'}
 
-            //check if game ended
-            let status = checkGameboard(gameObj)
-            if (status.gameState !== 'not finished') {
-                gameflag = false
-           } 
-            if (status.gameState === 'win') {
+                //check if game ended
+                let status = checkGameboard(gameObj)
+                if (status.gameState !== 'not finished') {
+                    gameflag = false
+                }
+                //check if win or draw, plus displaying the result
+                if (status.gameState === 'win') {
 
-                if (status.winner === 'x') {
-                    gameObj.incGamesWonX()
-                } else {gameObj.incGamesWonO()}
+                    instructions.classList.add('win')
+                    if (status.winner === 'x') {
+                        gameObj.incGamesWonX()
+                        instructions.textContent = ``
 
+                    } else {
+                        gameObj.incGamesWonO()
+                    }
+
+                }
+
+                if (gameflag) {
+                    //next round
+                    gameObj.nextRound()
+                } else {
+                    instructionsChange(status.gameState, status.winner, gameObj.xPlayer.name, gameObj.oPlayer.name)
+                    //next game
+                    const btnContainer = document.createElement('div')
+                    btnContainer.classList.add('btn-container')
+                    const continueBtn = createContinueBtn(gameObj)
+                    const replayBtn = createReplayBtn(gameObj)
+                    
+                    btnContainer.append(continueBtn, replayBtn)
+                    document.querySelector('.container').after(btnContainer)
+                    btnContainer.addEventListener('click', ()=> {
+                        btnContainer.remove()
+                    })
+                }
             }
-
-            if (gameflag) {
-                //next round
-                gameObj.nextRound()
-            } else {
-                //next game
-                gameObj.nextGame()
-                        
-            }
+            
         }
                 
     })
@@ -188,7 +211,7 @@ function gameFactory() {
     }
 
     let showPlayTurn = () => {return playTurn}
-    let showGameTurn = () => {return GameTurn}
+    let showGameTurn = () => {return gameTurn}
 
     let showCurrentGame = () => {return gameStory.currentGame}
     let showCurrentRound = () => {return gameStory.currentRound}
@@ -196,15 +219,25 @@ function gameFactory() {
     let nextWholeGame = () => {
         gameboard = [Array(3), Array(3), Array(3)]
         gameStory.currentGame = 1
+        gameStory.currentRound = 1
+        xPlayer.gamesWon = 0
+        oPlayer.gamesWon = 0
         xPlayer.name = ''
         oPlayer.name = ''
+        let gameTurn = true
+        let playTurn = true
+        showAlert()
     }
 
     let nextGame = () => {
+        gameboard = [Array(3), Array(3), Array(3)]
         gameStory.currentGame+=1
         gameTurn = !gameTurn
         gameStory.currentRound = 1
         playTurn = gameTurn
+        gameStory.currentRound = 1
+        gameflag = true
+        game(xPlayer.name, oPlayer.name)
     }
 
     let nextRound = () => {
@@ -241,14 +274,23 @@ function changeScores(gameObj) {
     playerTwoScore.textContent = gameObj.oPlayer.gamesWon
 }
 
-function game(playerOne, playerTwo) {
+function game(playerOneName, playerTwoName) {
     // vs player mode 
     if (gameflag && gameMode.classList.contains('vs-player')) {
-        gameObj = gameFactory()
-        gameObj.xPlayer.name = playerOne.value || 'player 1'
-        gameObj.oPlayer.name = playerTwo.value || 'player 2'
+        if (!gameObj) {
+            gameObj = gameFactory()
+        }
+        gameObj.xPlayer.name = playerOneName || 'player 1'
+        gameObj.oPlayer.name = playerTwoName || 'player 2'
         changePlayerTitles(gameObj)
         changeScores(gameObj)
+        //change instructions and indicator elements
+        const gameState = checkGameboard(gameObj)
+        instructionsChange(gameState.gameState, gameState.winner, gameObj.xPlayer.name, gameObj.oPlayer.name)
+        const indicator = (function returnIndicator() {
+            return document.querySelector('.indicator')
+        })()
+        if (gameObj.showPlayTurn()) {indicator.textContent = 'X'} else {indicator.textContent = 'O'}
     }
 
 }
@@ -262,6 +304,7 @@ function checkGameboard(gameObj) {
     let returnedObj = {}
     //create a replica of gameboard to be able to see if its filled
     let gameboardRep = [Array(3), Array(3), Array(3)]
+    //
 
     //create arrays to collect the values of the identity lines
     let negGradArr = []
@@ -384,4 +427,51 @@ function hasEmptySlots(arr) {
     }
     //false here means that there isn't a missing/empty part
     return false
+}
+
+function resetGameboardDisp() {
+    cells.forEach(cell=> cell.textContent=null)
+}
+function updateScoreDisp(gameObj) {
+    playerOneScore.textContent = gameObj.xPlayer.gamesWon
+    playerTwoScore.textContent = gameObj.oPlayer.gamesWon
+}
+function createContinueBtn(gameObj) {
+    const contBtn = document.createElement('button')
+    contBtn.classList.add('cont-btn')
+    contBtn.textContent = 'Continue (same players)'
+
+    contBtn.addEventListener('click', ()=> {
+        gameObj.nextGame()
+        updateScoreDisp(gameObj)
+        resetGameboardDisp()
+    })
+
+    return contBtn
+}
+function createReplayBtn(gameObj) {
+    const repBtn = document.createElement('button')
+    repBtn.classList.add('rep-btn')
+    repBtn.textContent = 'Replay (new players)'
+
+    repBtn.addEventListener('click', ()=> {
+        gameObj.nextWholeGame()
+        updateScoreDisp(gameObj)
+        resetGameboardDisp()
+    })
+    
+    return repBtn
+}
+function instructionsChange(result, winner, playerOneName, playerTwoName) {
+    const instructions = document.querySelector('.instructions') 
+    if (result === 'not finished') {
+        instructions.classList = 'instructions'
+        instructions.innerHTML = "It is <span class = 'indicator'></span>'s turn"
+    } else if (result === 'draw') {
+        instructions.classList.add('draw')
+        instructions.innerHTML = "It is a <span class = 'indicator'>DRAW</span>"
+    } else if (result === 'win') {
+        instructions.classList.add('win')
+        if (winner === 'x') {instructions.innerHTML = `<span class = 'winner'>${playerOneName}</span> has <span class = 'indicator'>WON</span>`} else {instructions.innerHTML = `<span class = 'winner'>${playerTwoName}</span> has <span class = 'indicator'>WON</span>`}
+    }
 }
