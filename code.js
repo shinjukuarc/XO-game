@@ -108,7 +108,7 @@ cells.forEach(cell => {
                 const indicator = (function returnIndicator() {
                     return document.querySelector('.indicator')
                 })()
-                if (gameObj.showPlayTurn()) {e.target.textContent = 'x'; indicator.textContent = 'O'} else {e.target.textContent = 'o'; indicator.textContent = 'X'}
+                if (gameObj.showPlayTurn()) {e.target.textContent = 'x'; e.target.classList = 'cell'; e.target.classList.add('x-play'); indicator.textContent = 'O'} else {e.target.textContent = 'o'; e.target.classList = 'cell'; e.target.classList.add('o-play'); indicator.textContent = 'X'}
 
                 //check if game ended
                 let status = checkGameboard(gameObj)

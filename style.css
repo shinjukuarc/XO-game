@@ -1,5 +1,4 @@
 * {
-    line-height: 1.5;
 	box-sizing: border-box;
 	padding: 0;
 	margin: 0;
@@ -32,11 +31,11 @@ body {
 .indicator {
     font-weight: 900;
 }
-.x-red {
+.x-play {
     color: #dc143c;
 }
-.o-blue {
-    color: #51c7f5;
+.o-play {
+    color: #36b0e1;
 }
 .container {
     display: grid;
@@ -53,6 +52,7 @@ body {
     place-items: center;
     cursor: pointer;
     transition: filter 0.2s ease-out;
+    font-size: 8rem;
 }
 .cell:hover {
     filter: brightness(0.9);
@@ -64,6 +64,21 @@ body {
     background-color: #F5D98C;
 }
 
+
+
+.btn-container {
+    margin-top: 2vh;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+.btn-container button {
+    padding: 4px 12px;
+    font-family: 'trial-one';
+    font-size: 1rem;
+    border: 2px rgb(163, 109, 197) solid;
+    cursor: pointer;
+}
 
 
 
